@@ -7,7 +7,7 @@ export const CONTACT_EMAIL = "dnage76@gmail.com";
 export const POLICY_SECTIONS: { title: string; body: string }[] = [
   {
     title: "What happens to what you submit",
-    body: "When you check a screenshot, photo, or pasted text, that content is sent over an encrypted connection to our server. Our server passes it to Google's Gemini AI service, which analyzes it and returns the assessment. Your content is used only to run that check. Our server does not store the screenshot or text after the check completes, unless you later choose to share the result (see Sharing a result). Google processes it under its own API terms, which we do not control. Screenshots can contain personal information, so check only what you are comfortable sending.",
+    body: "When you check a screenshot, photo, or pasted text, that content is sent over an encrypted connection to our server. Our server passes it to Google's Gemini AI service, which analyzes it and returns the assessment. Your content is used only to run that check. Our server does not store the screenshot or text after the check completes, unless you confirm a public screenshot link (see Sharing a result). Google processes it under its own API terms, which we do not control. Screenshots can contain personal information, so check only what you are comfortable sending.",
   },
   {
     title: "Deciding not to send",
@@ -23,7 +23,7 @@ export const POLICY_SECTIONS: { title: string; body: string }[] = [
   },
   {
     title: "No account required",
-    body: `The app uses a random, anonymous device key (stored in your iPhone's Keychain) to prevent abuse and enforce fair-use limits. On its own it is not connected to your name, email, or phone number. Our server keeps a record of the device (the key and your iPhone's vendor identifier) and, for each check, which device asked, the date and time, the risk level, and the number of tokens the AI processed. It never keeps the content of a check, except the image of a result you choose to share, described below. To have that device record deleted, email ${CONTACT_EMAIL}.`,
+    body: `The app uses a random, anonymous device key (stored in your iPhone's Keychain) to prevent abuse and enforce fair-use limits. On its own it is not connected to your name, email, or phone number. Our server keeps a record of the device (the key and your iPhone's vendor identifier) and, for each check, which device asked, the date and time, the risk level, and the number of tokens the AI processed. It never keeps the content of a check, except the screenshot and result for a public link you confirm, described below. To have that device record deleted, email ${CONTACT_EMAIL}.`,
   },
   {
     title: "If you choose to sign in",
@@ -31,7 +31,7 @@ export const POLICY_SECTIONS: { title: string; body: string }[] = [
   },
   {
     title: "Sharing a result",
-    body: "If you choose to share a result with someone, the app creates an image of that result on our server so the link works for the person you send it to. Only what you choose to share is included, and it is removed when the link expires or you turn it off. This is the one time content stays on our server, and it happens only when you tap Share.",
+    body: `Send to Family opens a text note on your iPhone. We don’t upload anything for that note. If you confirm a public link, our server stores your screenshot and result. Anyone with the link can see both, even if you never send the note. New links expire after 90 days. To request early removal, email ${CONTACT_EMAIL} with the link.`,
   },
   {
     title: "Diagnostics",

@@ -104,7 +104,6 @@ html, body {
 
 /* Hover states */
 a.nav-link:hover { color: #FF8A3D !important; }
-a.nav-cta:hover { background: #1e40af !important; }
 a.footer-link:hover { color: #FF8A3D !important; }
 a.store-badge:hover {
   transform: translateY(-2px);
@@ -142,7 +141,7 @@ a.store-badge:hover {
   .press-grid { grid-template-columns: repeat(2, 1fr) !important; }
 }
 @media (max-width: 640px) {
-  section { padding-left: 20px !important; padding-right: 20px !important; }
+  section:not(main section) { padding-left: 20px !important; padding-right: 20px !important; }
   nav { padding-left: 18px !important; padding-right: 18px !important; }
   footer { padding-left: 20px !important; padding-right: 20px !important; }
   .catch-grid { grid-template-columns: 1fr !important; }
@@ -181,7 +180,7 @@ a.store-badge:hover {
   .hero-grid { grid-template-columns: 1fr !important; }
   .hero-phone { margin-top: 8px; }
   .card-grid-3 { grid-template-columns: 1fr !important; }
-  .siri-grid { grid-template-columns: 1fr !important; }
+  .shortcut-grid { grid-template-columns: 1fr !important; }
 }
 @media (max-width: 640px) {
   .nav-links { display: none !important; }

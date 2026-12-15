@@ -4,7 +4,7 @@ import {
   StakesBand,
   HowItWorks,
   DeeperLook,
-  SiriSection,
+  ShortcutSection,
   PrivacySection,
   FinalCTA,
   Footer,
@@ -18,7 +18,7 @@ export default function Home() {
       <StakesBand />
       <HowItWorks />
       <DeeperLook />
-      <SiriSection />
+      <ShortcutSection />
       <PrivacySection />
       <FinalCTA />
       <Footer />
