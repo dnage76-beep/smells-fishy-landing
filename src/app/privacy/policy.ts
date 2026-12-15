@@ -1,7 +1,7 @@
 // Mirrors the in-app policy (app repo: Domain/PrivacyPolicy.swift).
 // Update both together — every claim must stay true to actual behavior.
 
-export const EFFECTIVE_DATE = "September 5, 2026";
+export const EFFECTIVE_DATE = "December 15, 2026";
 export const CONTACT_EMAIL = "dnage76@gmail.com";
 
 export const POLICY_SECTIONS: { title: string; body: string }[] = [
@@ -23,7 +23,7 @@ export const POLICY_SECTIONS: { title: string; body: string }[] = [
   },
   {
     title: "No account required",
-    body: `The app uses a random, anonymous device key (stored in your iPhone's Keychain) to prevent abuse and enforce fair-use limits. On its own it is not connected to your name, email, or phone number. Our server keeps a record of the device (the key and your iPhone's vendor identifier) and, for each check, which device asked, the date and time, the risk level, and the number of tokens the AI processed. It never keeps the content of a check, except the screenshot and result for a public link you confirm, described below. To have that device record deleted, email ${CONTACT_EMAIL}.`,
+    body: `The app uses a random, anonymous device key (stored in your iPhone's Keychain) to prevent abuse and enforce fair-use limits. On its own it is not connected to your name, email, or phone number. Our server keeps a record of the device (the key and your iPhone's vendor identifier) and, for each check, which device asked, the date and time, the risk level, and the number of tokens the AI processed. It never keeps the content of a check, except the screenshot and result for a public link you confirm, described below. To have that device record deleted, open Account and tap Delete My Data From Server, or email ${CONTACT_EMAIL}.`,
   },
   {
     title: "If you choose to sign in",
