@@ -1,8 +1,5 @@
-// The 2026-08-30 rebuild: the site now carries the app's own "waterline"
-// identity (deep navy water on top, light surface below, cream Fredoka
-// display type, coral as the second accent) and only makes claims that are
-// true of the shipping beta. No fabricated awards, no store badges until
-// the app is actually in a store, verdict language stays hedged.
+import { APP_STORE_URL } from "../config";
+import { CONTACT_EMAIL } from "../privacy/policy";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -23,8 +20,26 @@ const C = {
 
 const display = "var(--font-display), system-ui, sans-serif";
 
-const BETA_MAILTO =
-  "mailto:dnage76@gmail.com?subject=Smells%20Phishy%20beta%20invite";
+function StoreButton({ compact = false }: { compact?: boolean }) {
+  const style = {
+    display: "inline-block",
+    background: C.coral,
+    color: C.heroTop,
+    padding: compact ? "9px 16px" : "14px 26px",
+    borderRadius: 999,
+    fontFamily: display,
+    fontSize: compact ? 14 : 16,
+    fontWeight: 600,
+    textDecoration: "none",
+    textAlign: "center" as const,
+    lineHeight: 1.25,
+  };
+  return APP_STORE_URL ? (
+    <a className="nav-cta" href={APP_STORE_URL} style={style}>Download on the App Store</a>
+  ) : (
+    <button type="button" disabled style={style}>Coming soon to the App Store</button>
+  );
+}
 
 function CoralDash() {
   return (
@@ -85,9 +100,10 @@ export function Nav() {
       </Link>
       <div className="nav-links" style={{ display: "flex", alignItems: "center", gap: 26 }}>
         {[
-          ["How it works", "#how-it-works"],
-          ["Siri", "#siri"],
-          ["Privacy", "#privacy"],
+          ["How it works", "/#how-it-works"],
+          ["Shortcuts", "/#shortcuts"],
+          ["Privacy", "/privacy"],
+          ["Support", "/support"],
         ].map(([label, href]) => (
           <a
             key={label}
@@ -105,23 +121,7 @@ export function Nav() {
           </a>
         ))}
       </div>
-      <a
-        href={BETA_MAILTO}
-        className="nav-cta"
-        style={{
-          background: C.coral,
-          color: C.heroTop,
-          padding: "9px 18px",
-          borderRadius: 999,
-          fontFamily: display,
-          fontSize: 14,
-          fontWeight: 600,
-          textDecoration: "none",
-          transition: "transform 200ms ease, box-shadow 200ms ease",
-        }}
-      >
-        Join the beta
-      </a>
+      <StoreButton compact />
     </nav>
   );
 }
@@ -255,7 +255,7 @@ export function Hero() {
               fontWeight: 500,
             }}
           >
-            iPhone · private beta
+            Free for iPhone with fair-use limits
           </div>
           <h1
             style={{
@@ -279,21 +279,7 @@ export function Hero() {
             with a clear next step.
           </p>
           <div style={{ display: "flex", gap: 14, marginTop: 32, flexWrap: "wrap", alignItems: "center" }}>
-            <a
-              href={BETA_MAILTO}
-              style={{
-                background: C.coral,
-                color: C.heroTop,
-                fontFamily: display,
-                fontWeight: 600,
-                fontSize: 16,
-                padding: "14px 26px",
-                borderRadius: 999,
-                textDecoration: "none",
-              }}
-            >
-              Request a beta invite
-            </a>
+            <StoreButton />
             <a
               href="#privacy"
               style={{
@@ -305,7 +291,7 @@ export function Hero() {
                 paddingBottom: 2,
               }}
             >
-              Read the privacy promise
+              How we handle your data
             </a>
           </div>
         </div>
@@ -317,12 +303,12 @@ export function Hero() {
   );
 }
 
-// Real, cited numbers about the problem — never invented numbers about us.
+// All three reported figures come from the linked FBI report.
 export function StakesBand() {
   const stats = [
-    ["$20.9B", "lost to internet crime in 2025"],
+    ["$20.9B", "reported lost to internet crime in 2025"],
     ["1,008,597", "complaints to the FBI in one year"],
-    ["$7.75B", "taken from people 60 and older"],
+    ["$7.75B", "in losses reported by people 60 and older"],
   ];
   return (
     <section
@@ -417,12 +403,12 @@ export function HowItWorks() {
     {
       n: 2,
       title: "We take a close look",
-      body: "Your content is sent securely to our server and Google's Gemini AI, checked for the warning signs scammers rely on, and not stored on our server afterward.",
+      body: "After you agree, our server sends your text or image to Google Gemini to check for warning signs.",
     },
     {
       n: 3,
       title: "Get a clear next step",
-      body: "A plain-English read: what it appears to be, what stood out, and exactly what to do about it.",
+      body: "See what stood out, how risky it looks, and what you can do next.",
     },
   ];
   return (
@@ -439,7 +425,7 @@ export function HowItWorks() {
       }}
     >
       <div style={{ maxWidth: 1120, margin: "0 auto" }}>
-        <SectionHeading kicker="How it works" title="Three steps between a weird text and a straight answer." />
+        <SectionHeading kicker="How it works" title="From a suspicious message to a next step." />
         <div
           className="card-grid-3"
           style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0,1fr))", gap: 18, marginTop: 44 }}
@@ -492,7 +478,7 @@ export function DeeperLook() {
   const items = [
     {
       title: "Honest verdicts",
-      body: "“Looks like a scam.” “Be careful.” “Looks okay so far.” Hedged on purpose: we point out warning signs, we don't pretend to see the future.",
+      body: "“Looks like a scam.” “Be careful.” “Looks okay so far.” A check can miss warning signs or flag a real message.",
     },
     {
       title: "Deep Dive with sources",
@@ -500,13 +486,13 @@ export function DeeperLook() {
     },
     {
       title: "Your history, your phone",
-      body: "Every check is saved on your iPhone only, with the stats to show how much you've dodged. Delete any of it, any time.",
+      body: "Review past checks on your iPhone. Delete one check or clear your history in Account.",
     },
   ];
   return (
     <section style={{ background: C.surface, color: C.ink, padding: "0 clamp(20px, 5vw, 48px) clamp(64px, 9vw, 100px)" }}>
       <div style={{ maxWidth: 1120, margin: "0 auto" }}>
-        <SectionHeading kicker="What you get" title="Built to be believed, not to scare you." />
+        <SectionHeading kicker="What you get" title="A closer look at the warning signs." />
         <div
           className="card-grid-3"
           style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0,1fr))", gap: 18, marginTop: 44 }}
@@ -532,15 +518,15 @@ export function DeeperLook() {
   );
 }
 
-export function SiriSection() {
+export function ShortcutSection() {
   const steps = [
-    "Copy the suspicious message, anywhere on your iPhone.",
-    "Say: “Check my clipboard with Smells Phishy.”",
-    "The app opens and shows what you copied. Nothing is sent until you approve it.",
+    "Add the screenshot shortcut from Account in Smells Phishy.",
+    "Assign it to your Action Button or Back Tap in Settings.",
+    "Once you agree to AI processing, running the shortcut sends a screenshot for a check.",
   ];
   return (
     <section
-      id="siri"
+      id="shortcut"
       style={{
         position: "relative",
         background: `linear-gradient(180deg, ${C.heroMid}, ${C.heroTop})`,
@@ -551,9 +537,9 @@ export function SiriSection() {
     >
       <Bubbles />
       <div style={{ maxWidth: 1120, margin: "0 auto", position: "relative", zIndex: 1 }}>
-        <SectionHeading dark kicker="Hands-free" title="The Siri shortcut sets itself up." />
+        <SectionHeading dark kicker="Shortcuts" title="Check a screenshot in one move." />
         <div
-          className="siri-grid"
+          className="shortcut-grid"
           style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)", gap: 40, marginTop: 40, alignItems: "center" }}
         >
           <div>
@@ -592,16 +578,14 @@ export function SiriSection() {
             }}
           >
             <div style={{ fontSize: 13, color: C.onHeroSecondary, textTransform: "uppercase", letterSpacing: "0.12em", fontWeight: 600 }}>
-              Just say
+              Check the screen you’re on
             </div>
-            <div style={{ fontFamily: display, fontWeight: 600, fontSize: "clamp(20px, 2.4vw, 26px)", color: C.cream, marginTop: 12, lineHeight: 1.3 }}>
-              “Check my clipboard
-              <br />
-              with Smells Phishy”
+            <div style={{ fontFamily: display, fontWeight: 600, fontSize: "clamp(20px, 2.4vw, 26px)", margin: "12px 0" }}>
+              Hold the Action Button or double-tap the back of your iPhone.
             </div>
-            <div style={{ marginTop: 14, fontSize: 13, color: C.onHeroSecondary }}>
-              Installed with the app. Nothing to configure.
-            </div>
+            <Link href="/support#shortcuts" style={{ color: C.onHeroSecondary, textDecoration: "underline" }}>
+              See setup instructions
+            </Link>
           </div>
         </div>
       </div>
@@ -611,9 +595,9 @@ export function SiriSection() {
 
 export function PrivacySection() {
   const promises = [
-    ["You agree before anything is sent", "Checking runs on our server and Google's Gemini AI. Content is used for that check only, and our server doesn't store it afterward."],
-    ["History stays on your iPhone", "Results live on your device, protected by iOS. Delete any check, or all of them."],
-    ["No account, no tracking", "An anonymous device key prevents abuse. No ads, no selling data, ever."],
+    ["You decide", "The app asks before your first check. You can withdraw consent in Account. Google processes checks under its own API terms."],
+    ["History stays on your iPhone", "If you share a result, our server hosts an image of it until the link expires or you turn it off."],
+    ["Sign-in is optional", "Use the app without an account or sign in with Apple or Google. We keep a device record to enforce fair-use limits."],
   ];
   return (
     <section
@@ -630,31 +614,6 @@ export function PrivacySection() {
             <div key={t} style={{ background: C.card, borderRadius: 22, padding: "26px 24px", boxShadow: "0 16px 32px rgba(10,31,69,0.08)" }}>
               <h3 style={{ fontFamily: display, fontWeight: 600, fontSize: 20, margin: "0 0 8px", color: C.ink }}>{t}</h3>
               <p style={{ margin: 0, color: C.inkSecondary, fontSize: 15, lineHeight: 1.6 }}>{b}</p>
-            </div>
-          ))}
-        </div>
-        <div
-          className="promise-strip"
-          style={{
-            marginTop: 26,
-            background: C.card,
-            borderRadius: 22,
-            padding: "22px 24px",
-            display: "flex",
-            flexWrap: "wrap",
-            gap: "18px 40px",
-            boxShadow: "0 16px 32px rgba(10,31,69,0.08)",
-          }}
-        >
-          {[
-            ["10", "free checks every day"],
-            ["0", "accounts required"],
-            ["0", "ads, 0 data sold"],
-            ["100%", "of saved checks stay on your iPhone"],
-          ].map(([n, label]) => (
-            <div key={label} style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
-              <span style={{ fontFamily: display, fontWeight: 600, fontSize: 30, color: C.accent, lineHeight: 1 }}>{n}</span>
-              <span style={{ color: C.inkSecondary, fontSize: 14 }}>{label}</span>
             </div>
           ))}
         </div>
@@ -691,29 +650,12 @@ export function FinalCTA() {
       <Bubbles />
       <div style={{ position: "relative", zIndex: 1, maxWidth: 620, margin: "0 auto" }}>
         <h2 style={{ fontFamily: display, fontWeight: 600, fontSize: "clamp(30px, 4.5vw, 46px)", lineHeight: 1.15, margin: 0 }}>
-          The beta is small on purpose.
+          Check before you tap.
         </h2>
         <p style={{ color: C.onHeroSecondary, fontSize: 17, lineHeight: 1.6, marginTop: 18 }}>
-          Smells Phishy is in a private iPhone beta while we get it right.
-          Ask for an invite and we&apos;ll save you a spot.
+          Smells Phishy is free with fair-use limits. No account required.
         </p>
-        <a
-          href={BETA_MAILTO}
-          style={{
-            display: "inline-block",
-            marginTop: 28,
-            background: C.coral,
-            color: C.heroTop,
-            fontFamily: display,
-            fontWeight: 600,
-            fontSize: 17,
-            padding: "15px 30px",
-            borderRadius: 999,
-            textDecoration: "none",
-          }}
-        >
-          Request a beta invite
-        </a>
+        <div style={{ marginTop: 28 }}><StoreButton /></div>
       </div>
     </section>
   );
@@ -732,13 +674,11 @@ export function Footer() {
             <span style={{ color: C.cream }}>Smells</span> <span style={{ color: C.coral }}>Phishy</span>
           </span>
         </div>
-        <div style={{ display: "flex", gap: 24, fontSize: 14 }}>
-          <Link href="/privacy" style={{ color: C.onHeroSecondary, textDecoration: "none" }}>
-            Privacy Policy
-          </Link>
-          <a href={BETA_MAILTO} style={{ color: C.onHeroSecondary, textDecoration: "none" }}>
-            Contact
-          </a>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "12px 22px", fontSize: 14 }}>
+          <Link href="/privacy">Privacy</Link>
+          <Link href="/terms">Terms</Link>
+          <Link href="/support">Support</Link>
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         </div>
       </div>
       <p style={{ maxWidth: 1120, margin: "22px auto 0", fontSize: 12.5, lineHeight: 1.6, color: "rgba(168,193,247,0.7)" }}>

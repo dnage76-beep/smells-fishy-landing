@@ -181,7 +181,7 @@ a.store-badge:hover {
   .hero-grid { grid-template-columns: 1fr !important; }
   .hero-phone { margin-top: 8px; }
   .card-grid-3 { grid-template-columns: 1fr !important; }
-  .siri-grid { grid-template-columns: 1fr !important; }
+  .shortcut-grid { grid-template-columns: 1fr !important; }
 }
 @media (max-width: 640px) {
   .nav-links { display: none !important; }
