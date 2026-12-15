@@ -15,7 +15,7 @@ export const POLICY_SECTIONS: { title: string; body: string }[] = [
   },
   {
     title: "What stays on your iPhone",
-    body: "Your results and the content you checked are saved only on your iPhone, protected by iOS file protection. You can delete any single check, or everything at once from Account → Delete All History. The name you enter is stored only on your iPhone too.",
+    body: "Your check history is saved on your iPhone with iOS file protection. Deleting local history does not remove a public link you created. You can delete any single check, or everything at once from Account → Delete All History. The name you enter is stored only on your iPhone too.",
   },
   {
     title: "Deep Dive",
