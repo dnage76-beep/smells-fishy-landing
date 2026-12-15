@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "./metadata";
 import { Fredoka, Inter_Tight } from "next/font/google";
 import "./globals.css";
 
@@ -16,11 +16,11 @@ const body = Inter_Tight({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: "Smells Phishy — Check something suspicious",
-  description:
-    "Screenshot a text, snap a photo, or paste a message. Smells Phishy points out scam warning signs in plain English, with a clear next step. Private iPhone beta.",
-};
+export const metadata = pageMetadata(
+  "/",
+  "Smells Phishy | Scam checks for iPhone",
+  "Check a screenshot, photo or message for possible scam warning signs. See what stood out and what to do next. Free with fair-use limits.",
+);
 
 export default function RootLayout({
   children,
