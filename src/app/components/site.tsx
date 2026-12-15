@@ -597,7 +597,7 @@ export function ShortcutSection() {
 export function PrivacySection() {
   const promises = [
     ["You decide", "The app asks before your first check. You can withdraw consent in Account. Google processes checks under its own API terms."],
-    ["History stays on your iPhone", "If you share a result, our server hosts an image of it until the link expires or you turn it off."],
+    ["History stays on your iPhone", "Sending a result to family writes a note on your iPhone. Only a screenshot link you confirm is hosted, for up to 90 days."],
     ["Sign-in is optional", "Use the app without an account or sign in with Apple or Google. We keep a device record to enforce fair-use limits."],
   ];
   return (

@@ -5,7 +5,7 @@ import { POLICY_SECTIONS, EFFECTIVE_DATE } from "./policy";
 export const metadata = pageMetadata(
   "/privacy",
   "Privacy Policy | Smells Phishy",
-  "How Smells Phishy processes checks, saves history on your iPhone and hosts shared results.",
+  "How Smells Phishy processes checks, saves history on your iPhone and hosts only the screenshot links you confirm.",
 );
 
 export default function PrivacyPage() {

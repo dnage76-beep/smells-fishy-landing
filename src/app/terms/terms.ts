@@ -46,7 +46,7 @@ export const TERMS_SECTIONS = [
   },
   {
     title: "8. Your content and our property",
-    body: "You keep ownership of anything you submit. You grant us a limited licence to process it solely to provide the Service; for ordinary checks that licence ends when the analysis completes and the content is not stored. If you share a result, the licence also covers hosting that shared image until the link expires or you turn it off. The Smells Phishy name, artwork, app, website, and underlying technology are ours; do not use our branding without written permission."
+    body: "You keep ownership of anything you submit. You grant us a limited licence to process it solely to provide the Service; for ordinary checks that licence ends when the analysis completes and the content is not stored. If you confirm a public screenshot link, the licence also covers hosting that screenshot and result until the link expires or is removed. The Smells Phishy name, artwork, app, website, and underlying technology are ours; do not use our branding without written permission."
   },
   {
     title: "9. Disclaimer of warranties and limitation of liability",

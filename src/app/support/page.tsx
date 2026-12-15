@@ -44,7 +44,7 @@ const sections = [
       "Do I need to sign in? No. You can sign in with Apple or Google if you want to.",
       "Who processes my checks? After you agree, our server sends your text or image to Google Gemini. You can withdraw consent in Account.",
       "Can a check be wrong? Yes. Verify important requests through an official source you look up yourself.",
-      "What happens when I share a result? Our server hosts an image of the result until the link expires or you turn it off.",
+      "What happens when I send a result to family? The app writes a short note on your iPhone and uploads nothing. Only if you choose a screenshot link does our server host the screenshot and result, for 90 days or until you ask us to remove it.",
     ],
   },
 ];
