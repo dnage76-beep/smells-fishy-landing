@@ -32,6 +32,7 @@ function StoreButton({ compact = false }: { compact?: boolean }) {
     fontWeight: 600,
     textDecoration: "none",
     textAlign: "center" as const,
+    textWrap: "balance" as const,
     lineHeight: 1.25,
   };
   return APP_STORE_URL ? (
